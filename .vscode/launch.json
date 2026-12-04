@@ -13,6 +13,35 @@
       "externalConsole": false,
       "MIMode": "gdb",
       "preLaunchTask": "Build Current CPP"
+    },
+    {
+      "name": "Debug Current C#",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${fileDirname}/bin/${fileBasenameNoExtension}/${fileBasenameNoExtension}.dll",
+      "args": ["${input:csInputFile}", "${input:csExtraArgs}"],
+      "cwd": "${fileDirname}",
+      "console": "internalConsole",
+      "stopAtEntry": false,
+      "preLaunchTask": "Build Current C#"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "csInputFile",
+      "type": "pickString",
+      "description": "Which input file?",
+      "options": [
+        { "label": "Sample (inputsample.txt)", "value": "sample" },
+        { "label": "Real (input.txt)", "value": "" }
+      ],
+      "default": "sample"
+    },
+    {
+      "id": "csExtraArgs",
+      "type": "promptString",
+      "description": "Extra argument passed to PuzzleSolution (leave blank for none)",
+      "default": ""
     }
   ]
 }

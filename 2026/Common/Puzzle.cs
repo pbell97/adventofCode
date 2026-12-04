@@ -11,6 +11,9 @@ public static class Puzzle
     /// </summary>
     public static void Run(string[] args, Action<List<string>, string[]> solution, [CallerFilePath] string callerPath = "")
     {
+        // VS Code launch inputs can pass empty strings
+        args = args.Where(a => a.Length > 0).ToArray();
+
         bool readSample = args.Length > 0 && args[0] == "sample";
         if (readSample)
         {

@@ -42,7 +42,17 @@ dotnet run pt1.cs -- sample          # uses inputsample.txt
 dotnet run pt1.cs -- sample foo bar  # extra args are passed to PuzzleSolution
 ```
 
+After `PuzzleSolution` finishes, the total runtime is printed, for example `Runtime: 12.34 ms`. Reading the input file is not included. The runtime is printed even if the solution throws.
+
 The input files are found relative to the `.cs` file, so you can also run a solution from another folder, for example `dotnet run 2\pt1.cs` from `2026`.
+
+## Debugging in VS Code
+
+1. Open the `pt1.cs` or `pt2.cs` you want to debug and set breakpoints.
+2. In Run and Debug, choose **Debug Current C#** and press F5.
+3. Pick **Sample** or **Real** input, then enter any extra arguments, or leave the box blank for none.
+
+The day and part are taken from the file you have open. The pre-launch task builds that file into `bin/<part>/` inside the day folder, which is git-ignored, and the debugger starts from there.
 
 ## Writing a solution
 

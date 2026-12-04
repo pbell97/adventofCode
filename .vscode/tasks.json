@@ -2,6 +2,28 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "Build Current C#",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${file}",
+        "-o",
+        "${fileDirname}/bin/${fileBasenameNoExtension}",
+        "-v",
+        "q",
+        "-nologo"
+      ],
+      "options": {
+        "cwd": "${fileDirname}"
+      },
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared"
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
       "label": "Build Current CPP",
       "type": "shell",
       "command": "g++",
